@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Login</title>
+
+<!-- FontAwesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+body{
+    margin:0;
+    padding:0;
+    background:#141414;
+    font-family:Arial, sans-serif;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+
+.wrap{
+    width:100%;
+    max-width:360px;
+    padding:25px;
+    text-align:center;
+}
+
+/* العنوان */
+.title{
+    color:#fff;
+    font-size:22px;
+    font-weight:bold;
+    margin-bottom:35px;
+}
+
+/* إدخال المفتاح */
+input{
+    width:100%;
+    height:50px;
+    background:#1F1F1F;
+    border:0;
+    outline:none;
+    border-radius:6px;
+    color:#fff;
+    padding:12px;
+    font-size:15px;
+    margin-bottom:20px;
+}
+
+input::placeholder{
+    color:#808080;
+}
+
+/* زر تسجيل الدخول */
+button{
+    width:180px;
+    height:50px;
+    background:#D40000;
+    color:#fff;
+    font-size:16px;
+    font-weight:bold;
+    border:0;
+    border-radius:6px;
+    cursor:pointer;
+    margin-bottom:20px;
+}
+
+button:hover{
+    opacity:.85;
+}
+
+/* أزرار الروابط */
+.link-btn{
+    width:100%;
+    background:#1F1F1F;
+    border-radius:6px;
+    padding:12px;
+    color:#fff;
+    font-size:15px;
+    margin-bottom:12px;
+    text-decoration:none;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    gap:8px;
+    transition:.2s;
+}
+
+.link-btn:hover{
+    background:#2a2a2a;
+}
+
+/* Powered */
+.power{
+    color:white;
+    font-size:13px;
+    margin-bottom:30px;
+}
+
+/* الصورة */
+.logo{
+    width:90px;
+    height:90px;
+    margin-top:15px;
+    object-fit:contain;
+}
+
+/* رسالة النجاح */
+#msg{
+    margin-top:10px;
+    font-size:15px;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+    <div class="title">MIKE TORINO / Gaming</div>
+
+    <input id="keyInput" placeholder="Enter Your Key">
+
+    <button onclick="login()">LOGIN</button>
+
+    <div id="msg"></div>
+
+    <!-- زر الشراء عبر الإنترنت -->
+    <a class="link-btn" href="https://narotodz.github.io/miketorini-by-key-.php/" target="_blank">
+        <i class="fa-solid fa-shopping-cart"></i> شراء عبر الإنترنت
+    </a>
+
+    <!-- زر التليغرام -->
+    <a class="link-btn" href="https://t.me/mik_torino" target="_blank">
+        <i class="fa-brands fa-telegram"></i> تواصل عبر Telegram
+    </a>
+
+    <div class="power">Powered by Mike Torino</div>
+
+    <img class="logo" src="https://i.ibb.co/vxgcr1TJ/Capture-d-cran-2025-10-11-150920.png">
+
+</div>
+
+<script>
+function login(){
+    const key = document.getElementById("keyInput").value.trim();
+    const msg = document.getElementById("msg");
+
+    const validKey = "VIP2025";
+
+    if(key === validKey){
+        msg.style.color = "#00ff7f";
+        msg.innerHTML = "✔ Login Successful...";
+
+        setTimeout(()=>{
+            window.location.href = "INDEX.HTML";
+        }, 2000);
+
+    } else {
+        msg.style.color = "#ff4444";
+        msg.innerHTML = "❌ Key غير صحيح";
+    }
+}
+</script>
+
+</body>
+</html>

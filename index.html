@@ -1,0 +1,356 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Thimbles — Chicken VIP</title>
+
+<style>
+:root{
+  --bg:#000;
+  --card:#101013;
+  --card2:#0d0d10;
+  --accent:#D86F03;
+  --muted:#757575;
+  --online:#16c784;
+  --glow:#16c78433;
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+  background:var(--bg);
+  color:#fff;
+  font-family:"Poppins",Arial;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  min-height:100vh;
+  padding:20px;
+}
+
+/* الحاوية */
+.wrap{
+  width:100%;
+  max-width:440px;
+  background:linear-gradient(180deg,#0c0c0e 0,#111119 100%);
+  padding:20px 18px;
+  border-radius:14px;
+  text-align:center;
+  box-shadow:0 18px 50px rgba(0,0,0,0.7);
+  transition:.3s;
+  border:1px solid #111;
+}
+
+/* تأثير عند Online */
+.wrap.online{
+  border:1px solid var(--online);
+  box-shadow:0 0 15px var(--glow), 0 18px 55px rgba(0,0,0,.7);
+  animation:pulseOnline 2s infinite ease-in-out;
+}
+
+@keyframes pulseOnline{
+  0%{box-shadow:0 0 10px var(--glow)}
+  50%{box-shadow:0 0 20px var(--glow)}
+  100%{box-shadow:0 0 10px var(--glow)}
+}
+
+.divider{
+  height:1px;
+  background:#fff;
+  opacity:.08;
+  margin:12px 0;
+}
+
+.title{
+  color:#7F63FD;
+  font-size:18px;
+  font-weight:700;
+  letter-spacing:.3px;
+}
+
+/* صورة العنوان */
+.hero{
+  width:165px;
+  height:165px;
+  margin:12px auto;
+  border-radius:12px;
+  object-fit:cover;
+  animation:fadeUp .7s ease;
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(10px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* الحالة */
+.status{
+  font-size:20px;
+  font-weight:700;
+  color:#b71c1c;
+  margin:4px 0 14px;
+  transition:.3s;
+  text-shadow:0 0 6px #000;
+}
+
+.status.online{
+  color:var(--online);
+  text-shadow:0 0 12px var(--online);
+}
+
+/* الكؤوس */
+.cups{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  margin:10px 0 4px;
+}
+
+.cup-img{
+  width:92px;
+  height:92px;
+  object-fit:contain;
+  transition:.25s;
+  filter:drop-shadow(0 6px 10px #000);
+}
+
+.cup-img:hover{
+  transform:translateY(-5px) scale(1.05);
+}
+
+/* الكرات */
+.balls{
+  display:flex;
+  justify-content:center;
+  gap:18px;
+  margin:8px 0;
+  min-height:56px;
+}
+
+.ball-img{
+  width:40px;
+  height:40px;
+  display:none;
+  opacity:0;
+  transform:scale(.6);
+  transition:.25s;
+  filter:drop-shadow(0 0 8px #e22);
+}
+
+.ball-img.show{
+  display:inline-block;
+  opacity:1;
+  transform:scale(1.1);
+}
+
+/* أزرار التحكم */
+.controls{
+  margin-top:14px;
+  display:flex;
+  gap:10px;
+  justify-content:center;
+  flex-wrap:wrap;
+}
+
+button{
+  padding:10px 14px;
+  border-radius:10px;
+  border:0;
+  background:#181818;
+  color:#eee;
+  font-weight:700;
+  cursor:pointer;
+  transition:.2s;
+  min-width:120px;
+}
+
+button:hover:not(:disabled){
+  background:#222;
+  box-shadow:0 0 10px #111;
+}
+
+button:disabled{
+  opacity:.40;
+  cursor:not-allowed;
+}
+
+/* Promo */
+#promo-section input{
+  padding:10px 12px;
+  border-radius:10px;
+  border:1px solid #222;
+  width:58%;
+  background:#0f0f0f;
+  color:#fff;
+  transition:.2s;
+}
+
+#promo-section input:focus{
+  border-color:var(--online);
+  outline:none;
+  box-shadow:0 0 10px var(--glow);
+}
+
+#applyPromoBtn{
+  background:var(--accent);
+  color:#000;
+  font-weight:800;
+}
+
+#applyPromoBtn:hover{
+  background:#ff8f20;
+}
+
+#promo-message{
+  min-height:26px;
+  margin-top:8px;
+  font-weight:700;
+}
+
+.note{
+  color:#76FF03;
+  margin-top:14px;
+  font-size:14px;
+}
+
+#result{
+  margin-top:12px;
+  font-size:17px;
+  font-weight:700;
+  min-height:28px;
+  color:#48ffea;
+  text-shadow:0 0 8px #199;
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap" id="wrap">
+
+  <div class="divider"></div>
+  <div class="title">Telegram : mik_torino</div>
+  <div class="divider"></div>
+
+  <!-- الصورة الرئيسية -->
+  <img class="hero" src="https://i.ibb.co/vxgcr1TJ/Capture-d-cran-2025-10-11-150920.png">
+
+  <!-- حالة الاتصال -->
+  <div id="statusText" class="status">Offline</div>
+
+  <!-- الكؤوس -->
+  <div class="cups">
+    <img id="cup1" class="cup-img" src="https://i.ibb.co/LhqBCdK0/Capture-d-cran-2025-11-17-191458.png">
+    <img id="cup2" class="cup-img" src="https://i.ibb.co/LhqBCdK0/Capture-d-cran-2025-11-17-191458.png">
+    <img id="cup3" class="cup-img" src="https://i.ibb.co/LhqBCdK0/Capture-d-cran-2025-11-17-191458.png">
+  </div>
+
+  <!-- الكرات -->
+  <div class="balls">
+    <img id="ball1" class="ball-img" src="https://i.ibb.co/DPsM6Dvw/Capture-d-cran-2025-11-18-135945.png">
+    <img id="ball2" class="ball-img" src="https://i.ibb.co/DPsM6Dvw/Capture-d-cran-2025-11-18-135945.png">
+    <img id="ball3" class="ball-img" src="https://i.ibb.co/DPsM6Dvw/Capture-d-cran-2025-11-18-135945.png">
+  </div>
+
+  <div class="divider"></div>
+
+  <!-- أزرار التحكم -->
+  <div class="controls">
+    <button id="showBtn" onclick="showRandom()" disabled>🔎 Show</button>
+    <button id="resetBtn" onclick="resetGame()" disabled>↺ Reset</button>
+  </div>
+
+  <!-- قسم البرومو -->
+  <div id="promo-section" class="promo">
+    <div style="display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap">
+      <input id="promoInput" placeholder="أدخل كود البرومو (SMDAX15A)">
+      <button id="applyPromoBtn" onclick="applyPromo()">Apply</button>
+    </div>
+    <div id="promo-message"></div>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="note">يرجى اتباع الاستراتيجية • Promo: <strong>SMDAX15A</strong></div>
+
+  <div id="result"></div>
+
+</div>
+
+
+<script>
+const validPromo="SMDAX15A";
+let isOnline=false;
+
+const wrap=document.getElementById("wrap");
+const statusText=document.getElementById("statusText");
+const showBtn=document.getElementById("showBtn");
+const resetBtn=document.getElementById("resetBtn");
+const promoMsg=document.getElementById("promo-message");
+const resultDiv=document.getElementById("result");
+
+const cups=[
+  document.getElementById("cup1"),
+  document.getElementById("cup2"),
+  document.getElementById("cup3"),
+];
+
+const balls=[
+  document.getElementById("ball1"),
+  document.getElementById("ball2"),
+  document.getElementById("ball3"),
+];
+
+function applyPromo(){
+  const val=document.getElementById("promoInput").value.trim();
+  if(val===validPromo){
+    isOnline=true;
+    promoMsg.innerText="✔ Promo applied — Online mode enabled";
+    promoMsg.style.color="lime";
+    statusText.innerText="Online";
+    statusText.classList.add("online");
+    wrap.classList.add("online");
+
+    showBtn.disabled=false;
+    resetBtn.disabled=false;
+
+    resultDiv.innerText="📡 النظام الآن Online — اضغط Show لبدء اللعبة";
+  } else {
+    promoMsg.innerText="❌ رمز غير صالح";
+    promoMsg.style.color="#ff6b6b";
+  }
+}
+
+function showRandom(){
+  if(!isOnline)return;
+
+  cups.forEach(c=>c.style.opacity="1");
+  balls.forEach(b=>{
+    b.classList.remove("show");
+    b.style.display="none";
+  });
+
+  // اختيار عشوائي
+  const chosen=Math.floor(Math.random()*3);
+
+  cups[chosen].style.opacity="0";
+
+  balls[chosen].style.display="inline-block";
+  setTimeout(()=>balls[chosen].classList.add("show"),10);
+
+  resultDiv.innerText="🎯 الكرة ظهرت تحت الكأس رقم: "+(chosen+1);
+}
+
+function resetGame(){
+  cups.forEach(c=>c.style.opacity="1");
+  balls.forEach(b=>{
+    b.classList.remove("show");
+    b.style.display="none";
+  });
+  resultDiv.innerText="";
+}
+</script>
+
+</body>
+</html>
